@@ -1,0 +1,13 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sign-in code · Paudyal Earnings</title>
+<style>body{margin:0;background:#0f2a30;color:#f3efe9;font:17px/1.6 system-ui,sans-serif}main{max-width:640px;margin:0 auto;padding:40px 20px}h1{font-size:32px;margin:0 0 12px}#c{display:block;background:#fff;color:#1a1817;padding:14px;border-radius:10px;font:16px/1.4 ui-monospace,monospace;overflow-wrap:anywhere;margin:14px 0}button{font:600 16px system-ui;min-height:44px;padding:0 18px;border-radius:8px;border:0;background:#ffb199;color:#1a1817;cursor:pointer}.m{color:#9fd9de}</style></head><body><main>
+<h1>Almost done</h1>
+<p id="msg">Copy this code and paste it into the Terminal window that asked for it. It works once and expires in a few minutes.</p>
+<code id="c"></code>
+<button id="b">Copy code</button>
+<p class="m">This page only shows the code in your own browser; nothing is sent anywhere.</p>
+</main><script>{
+const q=new URLSearchParams(location.search);const code=q.get('code');const err=q.get('error')||q.get('error_description');
+const c=document.getElementById('c');
+if(code){c.textContent=code}else{c.textContent=err?('Sign-in was not completed: '+err):'No code in this link.';document.getElementById('b').hidden=true}
+document.getElementById('b').addEventListener('click',()=>{navigator.clipboard.writeText(code).then(()=>{document.getElementById('b').textContent='Copied'})});
+}</script></body></html>
