@@ -91,10 +91,10 @@
 <script>
 /* Sign-ups go to a private Google Form/Sheet owned by Deepak. Nothing is stored on this public site.
    Fill these in from the Google Form (see README "Newsletter sign-up"). */
-var FORM_ID = "";          /* the long id in docs.google.com/forms/d/e/<FORM_ID>/viewform */
-var ENTRY_EMAIL = "";      /* e.g. "entry.123456789" */
-var ENTRY_NAME = "";
-var ENTRY_REF = "";
+var FORM_ID = "1FAIpQLSc5-kc_49O0EViYemYM8xwPlkpxpBzXF42sHqHaOAYIg4t-7w";          /* the long id in docs.google.com/forms/d/e/<FORM_ID>/viewform */
+var ENTRY_EMAIL = "entry.115341427";
+var ENTRY_NAME = "entry.649769558";
+var ENTRY_REF = "entry.621873152";
 
 document.getElementById("f").addEventListener("submit", function (ev) {
   ev.preventDefault();
@@ -114,7 +114,7 @@ document.getElementById("f").addEventListener("submit", function (ev) {
   }
   var data = new URLSearchParams();
   data.append(ENTRY_EMAIL, email);
-  if (ENTRY_NAME) data.append(ENTRY_NAME, document.getElementById("name").value.trim());
+  if (ENTRY_NAME) data.append(ENTRY_NAME, document.getElementById("name").value.trim() || "-");   /* the form marks First Name required */
   if (ENTRY_REF) data.append(ENTRY_REF, document.getElementById("ref").value.trim());
   var btn = document.getElementById("go");
   btn.disabled = true;
