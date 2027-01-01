@@ -26,6 +26,12 @@
   input[type=email],input[type=text]{width:100%;font:17px Helvetica,Arial,sans-serif;padding:12px;border:1px solid #bbb;border-radius:6px;margin-bottom:14px;background:#fff}
   input:focus{outline:2px solid #8b1e1e;border-color:#8b1e1e}
   .opt{font-weight:400;color:#777}
+  .follow-ask{font:700 14px/1.4 Helvetica,Arial,sans-serif;color:#33404d;margin:4px 0 8px}
+  .fbtns{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+  .fbtn{flex:1 1 140px;text-align:center;font:700 14px Helvetica,Arial,sans-serif;color:#8b1e1e;border:2px solid #8b1e1e;border-radius:6px;padding:10px 8px;text-decoration:none;background:#fff}
+  .fbtn:hover{background:#fbeaea}
+  label.chk{display:flex;gap:8px;align-items:flex-start;font-weight:400;margin:0 0 16px}
+  label.chk input{margin-top:3px;width:18px;height:18px;accent-color:#8b1e1e}
   button{width:100%;font:700 17px Helvetica,Arial,sans-serif;color:#fff;background:#8b1e1e;border:0;border-radius:6px;padding:14px;cursor:pointer}
   button:hover{background:#6f1717}
   button[disabled]{opacity:.6;cursor:default}
@@ -62,6 +68,13 @@
     <input id="name" name="name" type="text" autocomplete="given-name">
     <label for="ref">Who told you about us? <span class="opt">(optional)</span></label>
     <input id="ref" name="ref" type="text" placeholder="A friend's name, Instagram, TikTok...">
+    <p class="follow-ask">Follow us on at least one to get every pick:</p>
+    <div class="fbtns">
+      <a class="fbtn" href="https://www.tiktok.com/@paudyalearnings" target="_blank" rel="noopener">Follow on TikTok</a>
+      <a class="fbtn" href="https://www.instagram.com/paudyalmarketdaily/" target="_blank" rel="noopener">Follow on Instagram</a>
+      <a class="fbtn" href="https://www.facebook.com/paudyalmarketdaily" target="_blank" rel="noopener">Follow on Facebook</a>
+    </div>
+    <label class="chk"><input id="followed" type="checkbox"> I followed Paudyal Market Daily on TikTok, Instagram or Facebook</label>
     <input class="hp" id="website" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
     <button id="go" type="submit">Send me the free newsletter</button>
     <p class="err" id="err"></p>
@@ -104,6 +117,11 @@ document.getElementById("f").addEventListener("submit", function (ev) {
   if (document.getElementById("website").value) return;            /* bot filled the hidden field */
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
     err.textContent = "Please enter a valid email address.";
+    err.style.display = "block";
+    return;
+  }
+  if (!document.getElementById("followed").checked) {
+    err.textContent = "Please follow us on at least one account and tick the box.";
     err.style.display = "block";
     return;
   }
